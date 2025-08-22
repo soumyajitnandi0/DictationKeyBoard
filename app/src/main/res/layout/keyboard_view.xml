@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="300dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/bg_voice_container"
+    android:elevation="8dp"
+    android:layout_margin="8dp"
+    android:padding="32dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <!-- Title Text -->
+        <TextView
+            android:id="@+id/speakNowText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/speak_now"
+            android:textColor="@color/voice_text_primary"
+            android:textSize="24sp"
+            android:fontFamily="sans-serif-light"
+            android:letterSpacing="0.05"
+            android:layout_marginBottom="32dp"
+            android:gravity="center" />
+
+        <!-- Control Buttons Row -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:gravity="center">
+
+            <!-- Settings Button (Left) -->
+            <FrameLayout
+                android:id="@+id/settingsButton"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_centerVertical="true"
+                android:layout_toStartOf="@id/recordButtonContainer"
+                android:layout_marginEnd="60dp"
+                android:background="@drawable/bg_secondary_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="4dp"
+                android:foreground="?android:attr/selectableItemBackgroundBorderless">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_settings"
+                    app:tint="@color/black"
+                    android:contentDescription="Settings" />
+            </FrameLayout>
+
+            <!-- Pulse Animation Ring (behind record button, positioned absolutely) -->
+            <View
+                android:id="@+id/pulseRing"
+                android:layout_width="130dp"
+                android:layout_height="130dp"
+                android:layout_centerInParent="true"
+                android:background="@drawable/bg_pulse_ring"
+                android:visibility="gone"
+                android:elevation="10dp" />
+
+            <!-- Main Record Button (Center) -->
+            <FrameLayout
+                android:id="@+id/recordButtonContainer"
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:layout_centerInParent="true"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="12dp"
+                android:foreground="?android:attr/selectableItemBackgroundBorderless">
+
+                <!-- Microphone Icon with Circular Background -->
+                <ImageView
+                    android:id="@+id/micIcon"
+                    android:layout_width="110dp"
+                    android:layout_height="110dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_mic"
+                    android:background="@drawable/bg_record_button_selector"
+                    app:tint="@android:color/white"
+                    android:contentDescription="Microphone"
+                    android:scaleType="center" />
+            </FrameLayout>
+
+            <!-- Close/Delete Button (Right) -->
+            <FrameLayout
+                android:id="@+id/closeButton"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_centerVertical="true"
+                android:layout_toEndOf="@id/recordButtonContainer"
+                android:layout_marginStart="60dp"
+                android:background="@drawable/bg_secondary_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="4dp"
+                android:foreground="?android:attr/selectableItemBackgroundBorderless">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_backspace"
+                    app:tint="@color/black"
+                    android:contentDescription="Delete" />
+            </FrameLayout>
+        </RelativeLayout>
+
+        <!-- Progress Bar -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="32dp"
+            android:indeterminateTint="@color/voice_primary"
+            android:visibility="gone" />
+
+        <!-- Status Text -->
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textColor="@color/voice_text_secondary"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif"
+            android:text=""
+            android:gravity="center"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">DictationKB</string>
+    <string name="hold_to_dictate">Hold to Dictate</string>
+    <string name="recording">Recording…</string>
+    <string name="processing">Processing…</string>
+    <string name="inserted">Inserted transcription</string>
+    <string name="no_text">No text transcribed</string>
+    <string name="speak_now">Speak now</string>
+</resources>
